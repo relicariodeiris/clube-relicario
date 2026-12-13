@@ -1,0 +1,18 @@
+name: Validar arquivos do Clube
+on:
+  push:
+    paths: ['v1/**', '.github/workflows/validar.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check v1/clube.js
+      - run: test -s v1/clube.css && grep -q 'club-surface' v1/clube.css
